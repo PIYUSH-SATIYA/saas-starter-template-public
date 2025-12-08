@@ -142,6 +142,8 @@ function signup() {
                             </Button>
                         </form>
                     ) : (
+                        // This is our custom flow we want that after filling up above email and pass form we want to move to another form of email verification through code.
+                        // Clerk makes it easier too, whatever custom strategy we want to implement
                         <form onSubmit={onPressVerify} className="space-y-4">
                             <div className="space-y-2">
                                 <Label htmlFor="code">Verification Code</Label>
