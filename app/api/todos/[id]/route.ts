@@ -4,8 +4,10 @@ import prisma from "@/lib/prisma";
 
 export async function DELETE(
     req: NextRequest,
-    { params }: { params: { id: String } }
+    context: { params: Promise<{ id: string }> }
 ) {
+    const { id } = await context.params; // <- important
+
     const { userId } = await auth();
 
     if (!userId) {
@@ -13,7 +15,7 @@ export async function DELETE(
     }
 
     try {
-        const todoId = params.id as string;
+        const todoId = id;
 
         const todo = await prisma.todo.findUnique({
             where: { id: todoId },
@@ -45,16 +47,17 @@ export async function DELETE(
 
 export async function PUT(
     req: NextRequest,
-    { params }: { params: { id: String } }
+    context: { params: Promise<{ id: string }> }
 ) {
     const { userId } = await auth();
+    const { id } = await context.params; // <- important
 
     if (!userId) {
         return NextResponse.json({ error: "Unauthorized", status: 401 });
     }
 
     try {
-        const todoId = params.id as string;
+        const todoId = id as string;
 
         const todo = await prisma.todo.findUnique({
             where: { id: todoId },
