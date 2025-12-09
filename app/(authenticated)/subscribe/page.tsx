@@ -77,47 +77,246 @@ export default function SubscribePage() {
 
     if (isLoading) {
         return (
-            <div className="flex justify-center items-center">Loading...</div>
+            <div className="min-h-screen flex justify-center items-center">
+                <div className="flex items-center space-x-3">
+                    <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+                    <p className="text-xl text-muted-foreground">
+                        Loading subscription status...
+                    </p>
+                </div>
+            </div>
         );
     }
 
     return (
-        <div className="container mx-auto p-4 max-w-3xl">
-            <BackButton />
-            <h1 className="text-3xl font-bold mb-8 text-center">
-                Subscription
-            </h1>
-            <Card>
-                <CardHeader>
-                    <CardTitle>Your Subscription Status</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    {isSubscribed ? (
-                        <Alert>
-                            <CheckCircle className="h-4 w-4" />
-                            <AlertDescription>
-                                You are a subscribed user. Subscription ends on{" "}
-                                {new Date(
-                                    subscriptionEnds!
-                                ).toLocaleDateString()}
-                            </AlertDescription>
-                        </Alert>
-                    ) : (
-                        <>
-                            <Alert variant="destructive">
-                                <AlertTriangle className="h-4 w-4" />
-                                <AlertDescription>
-                                    You are not currently subscribed. Subscribe
-                                    now to unlock all features!
-                                </AlertDescription>
-                            </Alert>
-                            <Button onClick={handleSubscribe} className="mt-4">
-                                Subscribe Now
-                            </Button>
-                        </>
-                    )}
-                </CardContent>
-            </Card>
+        <div className="min-h-screen relative">
+            {/* Animated background elements */}
+            <div className="fixed inset-0 -z-10">
+                <div className="absolute top-20 left-20 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl animate-float"></div>
+                <div
+                    className="absolute top-40 right-20 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-float"
+                    style={{ animationDelay: "2s" }}
+                ></div>
+            </div>
+
+            <div className="container mx-auto p-6 max-w-6xl">
+                <BackButton />
+
+                {/* Hero Section */}
+                <div className="text-center mb-16">
+                    <h1 className="text-6xl font-bold mb-4 text-gradient animate-float">
+                        Upgrade to Pro ✨
+                    </h1>
+                    <p className="text-xl text-muted-foreground mb-8">
+                        Unlock unlimited tasks and premium features
+                    </p>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    {/* Features Column */}
+                    <div className="space-y-8">
+                        <h2 className="text-3xl font-bold text-gradient mb-8">
+                            What you'll get:
+                        </h2>
+
+                        <div className="space-y-6">
+                            <div className="flex items-start space-x-4">
+                                <div className="p-2 gradient-primary rounded-lg flex-shrink-0">
+                                    <svg
+                                        className="w-5 h-5 text-white"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M5 13l4 4L19 7"
+                                        />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 className="text-lg font-semibold text-foreground">
+                                        Unlimited Tasks
+                                    </h3>
+                                    <p className="text-muted-foreground">
+                                        Create as many tasks as you need without
+                                        any limits
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="flex items-start space-x-4">
+                                <div className="p-2 gradient-primary rounded-lg flex-shrink-0">
+                                    <svg
+                                        className="w-5 h-5 text-white"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M13 10V3L4 14h7v7l9-11h-7z"
+                                        />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 className="text-lg font-semibold text-foreground">
+                                        Priority Support
+                                    </h3>
+                                    <p className="text-muted-foreground">
+                                        Get help when you need it with our
+                                        dedicated support team
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="flex items-start space-x-4">
+                                <div className="p-2 gradient-primary rounded-lg flex-shrink-0">
+                                    <svg
+                                        className="w-5 h-5 text-white"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                                        />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 className="text-lg font-semibold text-foreground">
+                                        Advanced Security
+                                    </h3>
+                                    <p className="text-muted-foreground">
+                                        Enhanced encryption and security
+                                        features for your data
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="flex items-start space-x-4">
+                                <div className="p-2 gradient-primary rounded-lg flex-shrink-0">
+                                    <svg
+                                        className="w-5 h-5 text-white"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+                                        />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 className="text-lg font-semibold text-foreground">
+                                        Analytics & Insights
+                                    </h3>
+                                    <p className="text-muted-foreground">
+                                        Track your productivity with detailed
+                                        analytics
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Subscription Card */}
+                    <div className="glass-card rounded-3xl p-8 glow relative overflow-hidden">
+                        <div className="absolute top-0 left-0 w-full h-2 gradient-primary"></div>
+
+                        {isSubscribed ? (
+                            <div className="text-center">
+                                <div className="mb-6">
+                                    <div className="w-20 h-20 mx-auto gradient-primary rounded-full flex items-center justify-center mb-4">
+                                        <CheckCircle className="w-10 h-10 text-white" />
+                                    </div>
+                                    <h3 className="text-2xl font-bold text-green-400 mb-2">
+                                        You're all set!
+                                    </h3>
+                                    <p className="text-muted-foreground">
+                                        You are a subscribed user with access to
+                                        all premium features.
+                                    </p>
+                                </div>
+
+                                <div className="glass rounded-2xl p-6 bg-green-500/10 border border-green-500/20">
+                                    <p className="text-green-300 text-sm">
+                                        <strong>Subscription ends:</strong>
+                                        <br />
+                                        {new Date(
+                                            subscriptionEnds!
+                                        ).toLocaleDateString("en-US", {
+                                            weekday: "long",
+                                            year: "numeric",
+                                            month: "long",
+                                            day: "numeric",
+                                        })}
+                                    </p>
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="text-center">
+                                <div className="mb-8">
+                                    <div className="text-5xl font-bold text-gradient mb-2">
+                                        $9.99
+                                    </div>
+                                    <p className="text-muted-foreground">
+                                        per month
+                                    </p>
+                                </div>
+
+                                <div className="glass rounded-2xl p-6 bg-red-500/10 border border-red-500/20 mb-8">
+                                    <div className="flex items-center justify-center mb-2">
+                                        <AlertTriangle className="h-5 w-5 text-red-400 mr-2" />
+                                        <h4 className="font-semibold text-red-300">
+                                            Free Plan Limitations
+                                        </h4>
+                                    </div>
+                                    <p className="text-red-200/80 text-sm">
+                                        You are currently on the free plan with
+                                        limited features. Upgrade now to unlock
+                                        unlimited tasks and premium features!
+                                    </p>
+                                </div>
+
+                                <Button
+                                    onClick={handleSubscribe}
+                                    className="w-full gradient-primary text-white px-8 py-4 rounded-2xl text-lg font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
+                                >
+                                    <svg
+                                        className="w-5 h-5 mr-2"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M13 10V3L4 14h7v7l9-11h-7z"
+                                        />
+                                    </svg>
+                                    Upgrade to Pro
+                                </Button>
+
+                                <p className="text-xs text-muted-foreground mt-4">
+                                    Cancel anytime • 30-day money-back guarantee
+                                </p>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }
