@@ -50,7 +50,7 @@ export async function POST(req: Request) {
             "Webhook signature verification failed. Using raw payload (DEV MODE)."
         );
 
-        // fallback only for testing, so the custom curl doesn’t kill the handler
+        // fallback only for testing, so the custom curl doesn't kill the handler
         evt = payload as WebhookEvent;
     }
 
@@ -68,22 +68,30 @@ export async function POST(req: Request) {
         try {
             const { email_addresses, primary_email_address_id } = evt.data;
 
+            // Add detailed logging
+            console.log("Processing user.created event:");
+            console.log("primary_email_address_id:", primary_email_address_id);
             console.log(
-                "email addresses: ",
-                email_addresses,
-                "primary_email_address_id",
-                primary_email_address_id
+                "email_addresses:",
+                JSON.stringify(email_addresses, null, 2)
             );
 
             const primaryEmail = email_addresses.find(
                 (email) => email.id === primary_email_address_id
             );
 
+            console.log("Found primary email:", primaryEmail);
+
             if (!primaryEmail) {
+                console.error("No primary email found!");
                 return new Response("No primary email address found", {
                     status: 400,
                 });
             }
+
+            console.log("Attempting to create user with:");
+            console.log("- id:", evt.data.id);
+            console.log("- email:", primaryEmail.email_address);
 
             // creating new user in our db (here neon and postgres)
             const newUser = await prisma.user.create({
@@ -93,8 +101,13 @@ export async function POST(req: Request) {
                     isSubscribed: false,
                 },
             });
+
+            console.log("User created successfully:", newUser);
         } catch (error) {
-            return new Response("Error creating new user", { status: 400 });
+            console.error("Error creating user:", error);
+            return new Response(`Error creating new user: ${error}`, {
+                status: 400,
+            });
         }
     }
 
