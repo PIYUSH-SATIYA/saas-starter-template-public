@@ -7,8 +7,9 @@ import { Toaster } from "@/components/ui/sonner";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-    title: "Role Based Auth Clerk",
-    description: "role based auth app using prisma and clerk",
+    title: "SaaS Starter Template - Build & Launch Faster",
+    description:
+        "Production-ready SaaS starter template with authentication, database, webhooks, and modern UI. From idea to launch in minutes.",
 };
 
 export default function RootLayout({

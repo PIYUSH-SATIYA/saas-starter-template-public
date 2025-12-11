@@ -47,7 +47,7 @@ export function TodoItem({
                 <div className="flex items-center space-x-4 flex-1">
                     {/* Status Indicator */}
                     <div
-                        className={`w-4 h-4 rounded-full flex-shrink-0 ${
+                        className={`w-4 h-4 rounded-full shrink-0 ${
                             isCompleted
                                 ? "bg-green-500 animate-pulse"
                                 : "bg-yellow-500/50 border-2 border-yellow-500"

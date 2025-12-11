@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useUser, useClerk } from "@clerk/nextjs";
-import { LogOut, CreditCard, Sparkles, User } from "lucide-react";
+import { LogOut, CreditCard, Zap, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
     DropdownMenu,
@@ -24,10 +24,10 @@ export default function Navbar() {
                     <div className="flex items-center">
                         <Link href="/" className="flex items-center group">
                             <div className="p-2 gradient-primary rounded-xl mr-3 group-hover:scale-110 transition-transform duration-300">
-                                <Sparkles className="w-6 h-6 text-white" />
+                                <Zap className="w-6 h-6 text-white" />
                             </div>
                             <span className="text-2xl font-bold text-gradient">
-                                myTodo
+                                SaaS Starter
                             </span>
                         </Link>
                     </div>

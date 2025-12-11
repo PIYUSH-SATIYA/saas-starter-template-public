@@ -104,11 +104,28 @@ export default function SubscribePage() {
 
                 {/* Hero Section */}
                 <div className="text-center mb-16">
+                    {/* Demo Notice */}
+                    <div className="glass-card rounded-2xl p-4 mb-8 border-l-4 border-yellow-500 max-w-4xl mx-auto">
+                        <div className="flex items-center justify-center space-x-3">
+                            <div className="p-1 bg-yellow-500/20 rounded">
+                                <AlertTriangle className="w-4 h-4 text-yellow-400" />
+                            </div>
+                            <p className="text-sm text-muted-foreground">
+                                <strong className="text-yellow-400">
+                                    Demo Subscription System
+                                </strong>{" "}
+                                - This showcases the subscription management
+                                functionality included in the starter template
+                            </p>
+                        </div>
+                    </div>
+
                     <h1 className="text-6xl font-bold mb-4 text-gradient animate-float">
-                        Upgrade to Pro ✨
+                        Subscription Demo ✨
                     </h1>
                     <p className="text-xl text-muted-foreground mb-8">
-                        Unlock unlimited tasks and premium features
+                        Example subscription system ready for payment
+                        integration
                     </p>
                 </div>
 

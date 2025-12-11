@@ -177,6 +177,53 @@ export default function Dashboard() {
             </div>
 
             <div className="container mx-auto p-6 max-w-6xl">
+                {/* Demo Banner */}
+                <div className="glass-card rounded-2xl p-6 mb-8 border-l-4 border-green-500">
+                    <div className="flex items-start space-x-4">
+                        <div className="p-2 bg-green-500/20 rounded-lg">
+                            <svg
+                                className="w-5 h-5 text-green-400"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    strokeWidth={2}
+                                    d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                                />
+                            </svg>
+                        </div>
+                        <div className="flex-1">
+                            <h3 className="text-lg font-semibold text-green-400 mb-2">
+                                SaaS Starter Template Demo
+                            </h3>
+                            <p className="text-muted-foreground mb-3">
+                                You're viewing the demo functionality! This todo
+                                system showcases the full CRUD capabilities,
+                                authentication flow, database operations, and
+                                real-time features that come pre-built in this
+                                starter template.
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                                <span className="px-3 py-1 bg-green-500/20 text-green-400 text-xs font-medium rounded-full">
+                                    ✅ Clerk Auth
+                                </span>
+                                <span className="px-3 py-1 bg-blue-500/20 text-blue-400 text-xs font-medium rounded-full">
+                                    🗄️ PostgreSQL + Prisma
+                                </span>
+                                <span className="px-3 py-1 bg-purple-500/20 text-purple-400 text-xs font-medium rounded-full">
+                                    🔔 Webhooks
+                                </span>
+                                <span className="px-3 py-1 bg-yellow-500/20 text-yellow-400 text-xs font-medium rounded-full">
+                                    💳 Subscription Ready
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 {/* Hero Section */}
                 <div className="text-center mb-12">
                     <h1 className="text-5xl font-bold mb-4 text-gradient animate-float">
@@ -186,7 +233,7 @@ export default function Dashboard() {
                         ! ✨
                     </h1>
                     <p className="text-xl text-muted-foreground mb-8">
-                        Manage your tasks with style and efficiency
+                        Explore the demo features of your SaaS starter template
                     </p>
                 </div>
 
@@ -440,6 +487,193 @@ export default function Dashboard() {
                             </div>
                         </>
                     )}
+                </div>
+
+                {/* Template Features Showcase */}
+                <div className="mt-16 mb-8">
+                    <h2 className="text-3xl font-bold text-gradient text-center mb-8">
+                        🚀 What's Included in This Starter
+                    </h2>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div className="glass-card p-6 rounded-2xl">
+                            <div className="flex items-center mb-4">
+                                <div className="p-2 bg-green-500/20 rounded-lg mr-3">
+                                    <svg
+                                        className="w-5 h-5 text-green-400"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                                        />
+                                    </svg>
+                                </div>
+                                <h3 className="font-semibold text-green-400">
+                                    Authentication
+                                </h3>
+                            </div>
+                            <p className="text-sm text-muted-foreground">
+                                Clerk integration with social logins, user
+                                management, and protected routes
+                            </p>
+                        </div>
+
+                        <div className="glass-card p-6 rounded-2xl">
+                            <div className="flex items-center mb-4">
+                                <div className="p-2 bg-blue-500/20 rounded-lg mr-3">
+                                    <svg
+                                        className="w-5 h-5 text-blue-400"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M4 7v10c0 2.21 3.581 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.581 4 8 4s8-1.79 8-4M4 7c0-2.21 3.581-4 8-4s8 1.79 8 4"
+                                        />
+                                    </svg>
+                                </div>
+                                <h3 className="font-semibold text-blue-400">
+                                    Database Setup
+                                </h3>
+                            </div>
+                            <p className="text-sm text-muted-foreground">
+                                PostgreSQL with Prisma ORM, migrations, and
+                                type-safe operations
+                            </p>
+                        </div>
+
+                        <div className="glass-card p-6 rounded-2xl">
+                            <div className="flex items-center mb-4">
+                                <div className="p-2 bg-purple-500/20 rounded-lg mr-3">
+                                    <svg
+                                        className="w-5 h-5 text-purple-400"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M13 10V3L4 14h7v7l9-11h-7z"
+                                        />
+                                    </svg>
+                                </div>
+                                <h3 className="font-semibold text-purple-400">
+                                    Webhooks Ready
+                                </h3>
+                            </div>
+                            <p className="text-sm text-muted-foreground">
+                                Event-driven architecture with webhook handlers
+                                and real-time updates
+                            </p>
+                        </div>
+
+                        <div className="glass-card p-6 rounded-2xl">
+                            <div className="flex items-center mb-4">
+                                <div className="p-2 bg-yellow-500/20 rounded-lg mr-3">
+                                    <svg
+                                        className="w-5 h-5 text-yellow-400"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"
+                                        />
+                                    </svg>
+                                </div>
+                                <h3 className="font-semibold text-yellow-400">
+                                    Subscription System
+                                </h3>
+                            </div>
+                            <p className="text-sm text-muted-foreground">
+                                User subscription management and payment
+                                processing ready
+                            </p>
+                        </div>
+
+                        <div className="glass-card p-6 rounded-2xl">
+                            <div className="flex items-center mb-4">
+                                <div className="p-2 bg-pink-500/20 rounded-lg mr-3">
+                                    <svg
+                                        className="w-5 h-5 text-pink-400"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"
+                                        />
+                                    </svg>
+                                </div>
+                                <h3 className="font-semibold text-pink-400">
+                                    Modern UI/UX
+                                </h3>
+                            </div>
+                            <p className="text-sm text-muted-foreground">
+                                Dark theme with glass morphism effects and
+                                responsive design
+                            </p>
+                        </div>
+
+                        <div className="glass-card p-6 rounded-2xl">
+                            <div className="flex items-center mb-4">
+                                <div className="p-2 bg-cyan-500/20 rounded-lg mr-3">
+                                    <svg
+                                        className="w-5 h-5 text-cyan-400"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            strokeWidth={2}
+                                            d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+                                        />
+                                    </svg>
+                                </div>
+                                <h3 className="font-semibold text-cyan-400">
+                                    Production Ready
+                                </h3>
+                            </div>
+                            <p className="text-sm text-muted-foreground">
+                                TypeScript, ESLint, and best practices for
+                                scalable applications
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className="text-center mt-8">
+                        <div className="glass-card p-6 rounded-2xl inline-block">
+                            <p className="text-muted-foreground mb-4">
+                                Ready to customize this template for your SaaS
+                                idea?
+                            </p>
+                            <div className="flex items-center justify-center space-x-2">
+                                <span className="text-green-400">✨</span>
+                                <span className="font-semibold text-gradient">
+                                    Replace this demo with your core features
+                                </span>
+                                <span className="text-green-400">✨</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
